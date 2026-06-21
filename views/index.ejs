@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Independently written &middot; instantly delivered</div>
+    <h1>Stories worth shelving, <br/>straight from the writer.</h1>
+    <p class="lede">Every ebook here is written, edited, and published directly by <%= storeName %> &mdash; no middleman, no waiting. Buy once, read anywhere, download whenever you like.</p>
+  </div>
+  <div class="spine-stack" aria-hidden="true">
+    <span class="spine" style="height:150px; background:var(--forest);"></span>
+    <span class="spine" style="height:200px; background:var(--brass);"></span>
+    <span class="spine" style="height:170px; background:var(--burgundy);"></span>
+    <span class="spine" style="height:220px; background:var(--forest-deep);"></span>
+    <span class="spine" style="height:130px; background:var(--brass-bright);"></span>
+  </div>
+</section>
+
+<div class="container">
+  <div class="section-heading">
+    <h2>The full catalog</h2>
+    <span class="count"><%= books.length %> book<%= books.length === 1 ? '' : 's' %></span>
+  </div>
+
+  <% if (books.length === 0) { %>
+    <div class="empty-state">
+      <p>No books are listed yet. Check back soon.</p>
+    </div>
+  <% } else { %>
+    <div class="book-grid">
+      <% books.forEach(book => { %>
+        <a href="/books/<%= book.id %>" class="book-card">
+          <div class="book-cover">
+            <% if (book.coverFileName) { %>
+              <img src="/covers/<%= book.coverFileName %>" alt="Cover of <%= book.title %>" />
+            <% } else { %>
+              <div class="tab"></div>
+              <span><%= book.title %></span>
+            <% } %>
+          </div>
+          <div class="book-card-body">
+            <h3><%= book.title %></h3>
+            <% if (book.author) { %><div class="author">by <%= book.author %></div><% } %>
+            <div class="price">&#8377;<%= book.price %></div>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

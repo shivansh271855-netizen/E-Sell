@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<div class="admin-page">
+  <div class="page-header-row">
+    <h1>Admin dashboard</h1>
+    <a href="/admin/books/new" class="btn btn-brass">+ Add new ebook</a>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="label">Books listed</div>
+      <div class="value"><%= books.length %></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Paid orders</div>
+      <div class="value"><%= paidOrders.length %></div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total revenue</div>
+      <div class="value">&#8377;<%= revenue %></div>
+    </div>
+  </div>
+
+  <h2>Your books</h2>
+  <% if (books.length === 0) { %>
+    <div class="empty-state"><p>You haven't added any books yet.</p></div>
+  <% } else { %>
+    <table class="admin-table">
+      <thead>
+        <tr><th>Title</th><th>Author</th><th>Price</th><th>File</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% books.forEach(book => { %>
+          <tr>
+            <td><a href="/books/<%= book.id %>"><%= book.title %></a></td>
+            <td><%= book.author || '—' %></td>
+            <td>&#8377;<%= book.price %></td>
+            <td class="muted"><%= book.originalFileName || '—' %></td>
+            <td>
+              <form action="/admin/books/<%= book.id %>/delete" method="POST" onsubmit="return confirm('Delete this book? This cannot be undone.');">
+                <button type="submit" class="btn btn-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

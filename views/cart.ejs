@@ -1,0 +1,115 @@
+<%- include('partials/header') %>
+
+<div class="cart-page">
+  <h1>Your cart</h1>
+
+  <% if (items.length === 0) { %>
+    <div class="empty-state">
+      <p>Your cart is empty. <a href="/">Browse the catalog</a> to find something to read.</p>
+    </div>
+  <% } else { %>
+    <div>
+      <% items.forEach(book => { %>
+        <div class="cart-item">
+          <% if (book.coverFileName) { %>
+            <img src="/covers/<%= book.coverFileName %>" class="cover-thumb" alt="" />
+          <% } else { %>
+            <span class="cover-thumb"></span>
+          <% } %>
+          <div class="meta">
+            <strong><%= book.title %></strong>
+            <% if (book.author) { %><div class="author">by <%= book.author %></div><% } %>
+          </div>
+          <span class="price">&#8377;<%= book.price %></span>
+          <form action="/cart/remove/<%= book.id %>" method="POST">
+            <button type="submit" class="btn btn-danger">Remove</button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="amount">&#8377;<%= total %></span>
+    </div>
+
+    <% if (user) { %>
+      <button id="pay-button" class="btn btn-primary btn-block">Pay with Razorpay</button>
+      <p class="field-hint" id="pay-status" style="margin-top:10px;"></p>
+    <% } else { %>
+      <a href="/login" class="btn btn-primary btn-block">Log in to pay</a>
+      <p class="field-hint" style="margin-top:10px;">You'll need an account so we know which books to put in your library.</p>
+    <% } %>
+  <% } %>
+</div>
+
+<% if (user && items.length > 0) { %>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  document.getElementById('pay-button').addEventListener('click', async function () {
+    const btn = this;
+    const status = document.getElementById('pay-status');
+    btn.disabled = true;
+    btn.textContent = 'Starting checkout…';
+    status.textContent = '';
+
+    try {
+      const createRes = await fetch('/checkout/create', { method: 'POST' });
+      const order = await createRes.json();
+
+      if (!createRes.ok) {
+        throw new Error(order.error || 'Could not start checkout.');
+      }
+
+      const rzp = new Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        order_id: order.razorpayOrderId,
+        name: '<%= storeName %>',
+        description: 'Ebook purchase',
+        prefill: {
+          name: order.buyerName,
+          email: order.buyerEmail
+        },
+        theme: { color: '#2f4a3c' },
+        handler: async function (response) {
+          status.textContent = 'Verifying payment…';
+          const verifyRes = await fetch('/checkout/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              localOrderId: order.localOrderId
+            })
+          });
+          const verifyData = await verifyRes.json();
+          if (verifyRes.ok && verifyData.success) {
+            window.location.href = '/checkout/success';
+          } else {
+            status.textContent = 'We could not confirm that payment. If money was deducted, contact support with your payment ID.';
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            btn.disabled = false;
+            btn.textContent = 'Pay with Razorpay';
+          }
+        }
+      });
+
+      rzp.open();
+      btn.textContent = 'Pay with Razorpay';
+      btn.disabled = false;
+    } catch (err) {
+      status.textContent = err.message;
+      btn.disabled = false;
+      btn.textContent = 'Pay with Razorpay';
+    }
+  });
+</script>
+<% } %>
+
+<%- include('partials/footer') %>

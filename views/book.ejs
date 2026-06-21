@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<div class="book-detail">
+  <div class="book-cover">
+    <% if (book.coverFileName) { %>
+      <img src="/covers/<%= book.coverFileName %>" alt="Cover of <%= book.title %>" />
+    <% } else { %>
+      <div class="tab"></div>
+      <span><%= book.title %></span>
+    <% } %>
+  </div>
+
+  <div>
+    <h1><%= book.title %></h1>
+    <% if (book.author) { %><p class="muted">by <%= book.author %></p><% } %>
+
+    <div class="price-row">
+      <span class="price">&#8377;<%= book.price %></span>
+      <span class="format-tag"><%= book.originalFileName ? book.originalFileName.split('.').pop() : 'ebook' %></span>
+    </div>
+
+    <% if (owned) { %>
+      <a href="/download/<%= book.id %>" class="btn btn-primary">Download your copy</a>
+    <% } else if (inCart) { %>
+      <a href="/cart" class="btn btn-outline">Already in your cart &mdash; view cart</a>
+    <% } else { %>
+      <form action="/cart/add/<%= book.id %>" method="POST">
+        <button type="submit" class="btn btn-brass">Add to cart</button>
+      </form>
+    <% } %>
+
+    <% if (book.description) { %>
+      <h3 style="margin-top:32px;">About this book</h3>
+      <p class="description"><%= book.description %></p>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

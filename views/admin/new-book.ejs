@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div class="form-page" style="max-width:560px;">
+  <div class="card-panel">
+    <h2>Add a new ebook</h2>
+    <% if (error) { %><div class="form-error"><%= error %></div><% } %>
+    <form action="/admin/books/new" method="POST" enctype="multipart/form-data">
+      <div class="field">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" value="<%= form.title || '' %>" required />
+      </div>
+      <div class="field">
+        <label for="author">Author name (optional)</label>
+        <input type="text" id="author" name="author" value="<%= form.author || '' %>" />
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="5"><%= form.description || '' %></textarea>
+      </div>
+      <div class="field">
+        <label for="price">Price (&#8377;)</label>
+        <input type="number" id="price" name="price" min="1" step="1" value="<%= form.price || '' %>" required />
+      </div>
+      <div class="field">
+        <label for="cover">Cover image (JPG, PNG, or WEBP)</label>
+        <input type="file" id="cover" name="cover" accept=".jpg,.jpeg,.png,.webp" />
+        <div class="field-hint">Optional, but readers buy with their eyes &mdash; a cover helps.</div>
+      </div>
+      <div class="field">
+        <label for="ebookFile">Ebook file (PDF or EPUB)</label>
+        <input type="file" id="ebookFile" name="ebookFile" accept=".pdf,.epub" required />
+        <div class="field-hint">This is the exact file buyers will download. Up to 100MB.</div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Publish ebook</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,439 @@
+/* ===========================================================
+   Design tokens — "card catalog" direction:
+   warm linen paper, book-cloth green, brass foil accents.
+   =========================================================== */
+:root {
+  --ink: #1f1b16;
+  --ink-soft: #4a433a;
+  --paper: #ece6d8;
+  --paper-soft: #f5f1e8;
+  --paper-card: #f8f4ea;
+  --forest: #2f4a3c;
+  --forest-deep: #1f3329;
+  --brass: #b8893a;
+  --brass-bright: #cf9f4f;
+  --burgundy: #7a3b3b;
+  --line: #d7cdb8;
+  --shadow: rgba(31, 27, 22, 0.14);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: var(--forest); text-decoration: none; }
+a:hover { color: var(--forest-deep); }
+
+img { max-width: 100%; display: block; }
+
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin: 0 0 0.4em;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 600; line-height: 1.05; }
+h2 { font-size: 1.7rem; font-weight: 600; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-soft);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand .spines { display: inline-flex; gap: 2px; }
+.brand .spines span {
+  width: 4px; height: 18px; border-radius: 1px;
+  display: inline-block;
+}
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.95rem; }
+.nav-links a { color: var(--ink-soft); font-weight: 500; }
+.nav-links a:hover { color: var(--forest); }
+.cart-link {
+  position: relative;
+  font-family: var(--font-mono);
+}
+.cart-badge {
+  background: var(--brass);
+  color: var(--paper-soft);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  margin-left: 4px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--forest);
+  color: var(--paper-soft);
+}
+.btn-primary:hover { background: var(--forest-deep); }
+.btn-brass {
+  background: var(--brass);
+  color: #2a1d09;
+}
+.btn-brass:hover { background: var(--brass-bright); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+.btn-outline:hover { background: var(--ink); color: var(--paper-soft); }
+.btn-danger {
+  background: transparent;
+  border: 1px solid var(--burgundy);
+  color: var(--burgundy);
+  font-size: 0.85rem;
+  padding: 8px 14px;
+}
+.btn-danger:hover { background: var(--burgundy); color: var(--paper-soft); }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+
+/* ---------- Hero (signature element: a stack of book spines) ---------- */
+.hero {
+  padding: 76px 24px 56px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: var(--brass);
+  margin-bottom: 14px;
+}
+.hero p.lede {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  max-width: 480px;
+}
+.spine-stack {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 220px;
+  justify-content: center;
+}
+.spine-stack .spine {
+  width: 30px;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 10px 18px var(--shadow);
+  position: relative;
+}
+.spine::after {
+  content: '';
+  position: absolute;
+  top: 14px; left: 6px; right: 6px;
+  height: 2px;
+  background: rgba(255,255,255,0.35);
+}
+
+/* ---------- Book grid (catalog cards) ---------- */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 8px 0 22px;
+}
+.section-heading .count {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 26px;
+  padding-bottom: 60px;
+}
+
+.book-card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 24px var(--shadow);
+}
+.book-cover {
+  aspect-ratio: 3/4;
+  background: linear-gradient(160deg, var(--forest), var(--forest-deep));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--paper-soft);
+  font-family: var(--font-display);
+  text-align: center;
+  padding: 18px;
+  position: relative;
+}
+.book-cover img { width: 100%; height: 100%; object-fit: cover; }
+.book-cover .tab {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 46px; height: 10px;
+  background: var(--brass);
+  border-radius: 0 0 5px 5px;
+}
+.book-card-body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.book-card-body h3 { font-size: 1.05rem; line-height: 1.3; }
+.book-card-body .author {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.book-card-body .price {
+  font-family: var(--font-mono);
+  color: var(--brass);
+  font-weight: 600;
+  margin-top: auto;
+  font-size: 1.05rem;
+}
+.book-card-body .btn { margin-top: 10px; }
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 50px 24px;
+  text-align: center;
+  color: var(--ink-soft);
+  margin: 20px 0 60px;
+}
+
+/* ---------- Book detail ---------- */
+.book-detail {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 44px;
+  padding: 50px 24px 70px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.book-detail .book-cover { border-radius: 10px; box-shadow: 0 16px 30px var(--shadow); }
+.book-detail .price-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+}
+.book-detail .price-row .price {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  color: var(--brass);
+  font-weight: 700;
+}
+.format-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border: 1px solid var(--line);
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+.description { color: var(--ink-soft); white-space: pre-line; max-width: 620px; }
+
+/* ---------- Forms (auth + admin) ---------- */
+.form-page {
+  max-width: 420px;
+  margin: 70px auto;
+  padding: 0 24px;
+}
+.card-panel {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 32px;
+}
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-soft);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.field input:focus, .field textarea:focus { outline: 2px solid var(--brass); border-color: var(--brass); }
+.field-hint { font-size: 0.8rem; color: var(--ink-soft); margin-top: 4px; }
+.form-error {
+  background: rgba(122, 59, 59, 0.1);
+  border: 1px solid var(--burgundy);
+  color: var(--burgundy);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+.form-note { text-align: center; font-size: 0.9rem; margin-top: 16px; color: var(--ink-soft); }
+
+/* ---------- Cart ---------- */
+.cart-page { max-width: 760px; margin: 0 auto; padding: 50px 24px 70px; }
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cart-item .cover-thumb {
+  width: 56px; height: 74px;
+  border-radius: 4px;
+  background: linear-gradient(160deg, var(--forest), var(--forest-deep));
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.cart-item .meta { flex: 1; }
+.cart-item .meta .author { font-size: 0.85rem; color: var(--ink-soft); }
+.cart-item .price { font-family: var(--font-mono); color: var(--brass); font-weight: 600; }
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  font-size: 1.2rem;
+  font-family: var(--font-mono);
+}
+.cart-total .amount { color: var(--brass); font-weight: 700; }
+
+/* ---------- Library ---------- */
+.library-page { max-width: 1080px; margin: 0 auto; padding: 50px 24px 70px; }
+
+/* ---------- Admin ---------- */
+.admin-page { max-width: 980px; margin: 0 auto; padding: 50px 24px 70px; }
+.stat-row { display: flex; gap: 18px; margin-bottom: 36px; flex-wrap: wrap; }
+.stat-card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 22px;
+  min-width: 160px;
+}
+.stat-card .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); font-family: var(--font-mono); }
+.stat-card .value { font-family: var(--font-display); font-size: 1.7rem; margin-top: 4px; }
+table.admin-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+table.admin-table th, table.admin-table td {
+  text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); font-size: 0.92rem;
+}
+table.admin-table th { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ---------- Misc ---------- */
+.page-header-row {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 12px;
+}
+.muted { color: var(--ink-soft); }
+.success-box {
+  text-align: center;
+  max-width: 480px;
+  margin: 90px auto;
+  padding: 0 24px;
+}
+.error-page {
+  text-align: center;
+  max-width: 480px;
+  margin: 110px auto;
+  padding: 0 24px;
+}
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 24px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 48px; }
+  .spine-stack { order: -1; height: 140px; }
+  .book-detail { grid-template-columns: 1fr; }
+  .book-detail .book-cover { max-width: 220px; }
+  .nav-links { gap: 14px; font-size: 0.88rem; }
+}
