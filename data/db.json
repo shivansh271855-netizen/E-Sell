@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "id": "463ab49c-6cc8-4f07-92aa-7bf05af34cd2",
+      "name": "Shivansh",
+      "email": "shivansh@gmail.com",
+      "passwordHash": "$2a$10$Nx/76e/HWtcaFHnJG5ukReU7t9Y.bWB7QJb02q.Btkw3AZgBrhgV6",
+      "isAdmin": true,
+      "createdAt": "2026-06-21T10:03:35.629Z"
+    }
+  ],
+  "books": [],
+  "orders": []
+}

@@ -1,6 +1,5 @@
 node_modules/
 .env
-data/db.json
 uploads/covers/*
 uploads/books/*
 !uploads/covers/.gitkeep
